@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusFlow — Modern Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --dark-card: #1e293b;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav a {
+      font-size: 0.925rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-dark {
+      background: var(--dark);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    .btn-dark:hover {
+      background: var(--primary);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .hero {
+      background: var(--surface);
+      padding: 88px 0 100px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.825rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .hero-notes {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-notes span::before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: 700;
+    }
+
+    .preview-box {
+      background: var(--dark);
+      color: #fff;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 20px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .dots i:nth-child(1) { background: #f43f5e; }
+    .dots i:nth-child(2) { background: #fbbf24; }
+    .dots i:nth-child(3) { background: #10b981; }
+
+    .badge-live {
+      font-size: 0.75rem;
+      background: #1e293b;
+      color: #94a3b8;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .metric-main {
+      background: #1e293b;
+      padding: 18px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .metric-row .up {
+      color: #34d399;
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      height: 7px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      width: 78%;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .metric-sub {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .metric-sub > div {
+      background: #1e293b;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .metric-sub small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    .metric-sub strong {
+      font-size: 1.25rem;
+    }
+
+    .section {
+      padding: 96px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 56px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: 0.825rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .about {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .about-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 18px;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .check-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .checklist strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .checklist span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .stat-card.accent {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stat-card.dark {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .stat-num {
+      font-size: 2.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .stat-card:not(.accent):not(.dark) .stat-num {
+      color: var(--primary);
+    }
+
+    .stat-card.dark .stat-num {
+      color: #34d399;
+    }
+
+    .stat-label {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      opacity: 0.78;
+    }
+
+    .contact {
+      background: var(--dark);
+      color: #fff;
+      padding: 96px 0 48px;
+    }
+
+    .contact-panel {
+      background: var(--dark-card);
+      border: 1px solid #334155;
+      border-radius: 20px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact-info h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+
+    .contact-meta {
+      display: grid;
+      gap: 10px;
+      font-size: 0.925rem;
+      color: #94a3b8;
+    }
+
+    .form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--dark);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .notice {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notice.show {
+      display: flex;
+    }
+
+    .notice button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 64px 0 76px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav,
+      .header .btn-dark {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .header.open .nav {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        padding: 20px 24px 28px;
+        gap: 16px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+      }
+
+      .contact-panel {
+        padding: 28px 22px;
+      }
+
+      .form-row,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-badge">N</span>
+        Nexus<span>Flow</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#hero">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-dark">Get Started</a>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Next-Generation Workflow Platform</span>
+          <h1>Build faster and scale smarter with <span>clarity.</span></h1>
+          <p>Streamline your team’s daily operations, automate repetitive tasks, and deliver exceptional digital products without the technical overhead.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Start Free Trial</a>
+            <a href="#features" class="btn btn-outline">Explore Features</a>
+          </div>
+          <div class="hero-notes">
+            <span>No credit card required</span>
+            <span>14-day full access</span>
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <div class="preview-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="badge-live">Live Performance</span>
+          </div>
+          <div class="metric-main">
+            <div class="metric-row">
+              <span>MONTHLY VELOCITY</span>
+              <span class="up">+38.4%</span>
+            </div>
+            <div class="metric-val">$142,850</div>
+            <div class="bar"><span></span></div>
+          </div>
+          <div class="metric-sub">
+            <div>
+              <small>Active Projects</small>
+              <strong>24</strong>
+            </div>
+            <div>
+              <small>Uptime SLA</small>
+              <strong style="color:#34d399;">99.99%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Core Capabilities</span>
+          <h2>Everything you need to launch and grow</h2>
+          <p>Designed with simplicity and speed in mind. Our modular toolkit adapts to your workflow at every stage.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <h3>Lightning Performance</h3>
+            <p>Global edge infrastructure ensures sub-50ms response times for your users anywhere in the world, automatically scaling during traffic spikes.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3>Enterprise Security</h3>
+            <p>End-to-end encryption, automated daily backups, and role-based access controls keep your organization’s data safe and compliant.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 20V10M12 20V4M6 20v-6"/>
+              </svg>
+            </div>
+            <h3>Real-Time Analytics</h3>
+            <p>Turn raw data into clear, actionable insights with customizable dashboards, automated reporting, and instant team alerts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">Why NexusFlow</span>
+          <h2>Built for modern teams that value focus over friction.</h2>
+          <p class="about-desc">Traditional tools slow teams down with bloated interfaces and endless configuration. We built NexusFlow to eliminate busywork so your team can stay focused on high-impact execution.</p>
+
+          <ul class="checklist">
+            <li>
+              <span class="check-dot">✓</span>
+              <div>
+                <strong>5-Minute Onboarding</strong>
+                <span>Import existing workspaces and invite teammates in just a few clicks.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <div>
+                <strong>Seamless Integrations</strong>
+                <span>Connect natively with Slack, GitHub, Figma, and 50+ everyday tools.</span>
+              </div>
+            </li>
+            <li>
+              <span class="check-dot">✓</span>
+              <div>
+                <strong>24/7 Dedicated Human Support</strong>
+                <span>Get answers from real product engineers in under 15 minutes.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">10k+</div>
+            <div class="stat-label">Active Teams</div>
+            <div class="stat-sub">Across 65+ countries worldwide</div>
+          </div>
+          <div class="stat-card accent">
+            <div class="stat-num">4.9/5</div>
+            <div class="stat-label">Customer Rating</div>
+            <div class="stat-sub">Based on 2,400+ verified reviews</div>
+          </div>
+          <div class="stat-card dark">
+            <div class="stat-num">12 hrs</div>
+            <div class="stat-label">Saved Weekly</div>
+            <div class="stat-sub">Average time saved per team member</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">99.9%</div>
+            <div class="stat-label">Reliability</div>
+            <div class="stat-sub">Guaranteed enterprise uptime</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-info">
+            <span class="eyebrow" style="color:#818cf8;">Get in Touch</span>
+            <h2>Ready to transform your workflow?</h2>
+            <p>Send us a message to schedule a personalized walkthrough or start your free trial today.</p>
+            <div class="contact-meta">
+              <div>hello@nexusflow.io</div>
+              <div>San Francisco, CA</div>
+            </div>
+          </div>
+
+          <form class="form" id="contactForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required placeholder="Alex Morgan">
+              </div>
+              <div class="field">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" required placeholder="alex@company.com">
+              </div>
+            </div>
+            <div class="field">
+              <label for="message">Project Details</label>
+              <textarea id="message" rows="3" required placeholder="Tell us about your team and goals..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <div class="notice" id="notice">
+              <span id="noticeText"></span>
+              <button type="button" id="closeNotice">&times;</button>
+            </div>
+          </form>
+        </div>
+
+        <footer class="footer">
+          <div>NexusFlow &copy; 2026 All rights reserved.</div>
+          <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Privacy Policy</a>
+            <a href="#contact">Terms</a>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+    const form = document.getElementById('contactForm');
+    const notice = document.getElementById('notice');
+    const noticeText = document.getElementById('noticeText');
+    const closeNotice = document.getElementById('closeNotice');
+
+    menuBtn.addEventListener('click', () => {
+      header.classList.toggle('open');
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => header.classList.remove('open'));
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      noticeText.textContent = `Thanks, ${name || 'there'}! Your message has been sent.`;
+      notice.classList.add('show');
+      form.reset();
+    });
+
+    closeNotice.addEventListener('click', () => {
+      notice.classList.remove('show');
+    });
+  </script>
+</body>
+</html>
